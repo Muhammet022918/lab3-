@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Мета-теги -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Автозапчасти - интернет-магазин оригинальных запчастей для автомобилей">
+    
+    <!-- Заголовок страницы -->
+    <title>AutoParts - Автозапчасти с доставкой по России</title>
+    
+    <!-- Favicon (логотип во вкладке) -->
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+    
+    <!-- Bootstrap CSS (подключаем через CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome иконки (ДОБАВЛЕНО!) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Собственные стили -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <!-- ==================== ШАПКА САЙТА ==================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <!-- Логотип -->
+                <a class="navbar-brand" href="index.html">
+                    <img src="img/favicon.ico" width="30" height="30" alt="Logo" class="d-inline-block align-top">
+                    AutoParts
+                </a>
+                
+                <!-- Кнопка для мобильного меню -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <!-- Меню навигации -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto align-items-center">
+                        <li class="nav-item active">
+                            <a class="nav-link" href="index.html">Главная</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="catalog.html">Каталог товаров</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="product.html">Пример товара</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="order.html">Оформить заказ</a>
+                        </li>
+                        <!-- Корзина -->
+                        <li class="nav-item ml-3">
+                            <a class="nav-link position-relative" href="cart.html">
+                                <i class="fas fa-shopping-cart fa-lg"></i>
+                                <span class="cart-counter badge badge-danger position-absolute" 
+                                      style="top: 0; right: 0; display: none;">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+    <main>
+        <!-- Hero-баннер (главный баннер) -->
+        <section class="hero-section bg-primary text-white py-5">
+            <div class="container text-center">
+                <h1 class="display-4">Оригинальные автозапчасти с доставкой по всей России</h1>
+                <p class="lead">Более 50 000 наименований в наличии. Гарантия качества на все товары.</p>
+                
+                <!-- Форма поиска (ДОБАВЛЕН КЛАСС search-input ДЛЯ JS!) -->
+                <div class="row justify-content-center mt-4">
+                    <div class="col-md-8">
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control search-input" placeholder="Введите артикул или название детали...">
+                            <div class="input-group-append">
+                                <button class="btn btn-light" type="button">
+                                    <i class="fas fa-search"></i> Найти
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Контейнер для результатов поиска -->
+                        <div class="search-results mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества (ЗАМЕНЕНЫ ЭМОДЗИ НА ИКОНКИ!) -->
+        <section class="features py-5">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-4">
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                            <h5>Гарантия качества</h5>
+                            <p class="text-muted">100% оригинал</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="feature-item">
+                            <i class="fas fa-truck fa-3x text-primary mb-3"></i>
+                            <h5>Быстрая доставка</h5>
+                            <p class="text-muted">От 1 дня</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="feature-item">
+                            <i class="fas fa-wrench fa-3x text-primary mb-3"></i>
+                            <h5>Подбор запчастей</h5>
+                            <p class="text-muted">Бесплатная консультация</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="feature-item">
+                            <i class="fas fa-credit-card fa-3x text-primary mb-3"></i>
+                            <h5>Оплата онлайн</h5>
+                            <p class="text-muted">Безопасно и быстро</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Популярные товары (ЗАМЕНЕНЫ ЭМОДЗИ + ДОБАВЛЕНЫ КЛАССЫ ДЛЯ JS!) -->
+        <section class="popular-products py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">Популярные товары</h2>
+                <div class="row">
+                    <!-- Товар 1 -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-oil-can fa-2x text-secondary mb-2"></i>
+                                <h6 class="card-subtitle mb-2 text-muted">Двигатель</h6>
+                                <h5 class="card-title">Масляный фильтр Mann W 712/75</h5>
+                                <p class="card-text"><strong>450 ₽</strong></p>
+                                <span class="badge badge-success">В наличии</span>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <button class="btn btn-primary btn-block add-to-cart-btn" data-product-id="1">
+                                    <i class="fas fa-shopping-cart"></i> В корзину
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 2 -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-compact-disc fa-2x text-danger mb-2"></i>
+                                <h6 class="card-subtitle mb-2 text-muted">Тормоза</h6>
+                                <h5 class="card-title">Тормозные колодки Brembo P 85 045</h5>
+                                <p class="card-text"><strong>3 200 ₽</strong></p>
+                                <span class="badge badge-success">В наличии</span>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <button class="btn btn-primary btn-block add-to-cart-btn" data-product-id="2">
+                                    <i class="fas fa-shopping-cart"></i> В корзину
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 3 -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-bolt fa-2x text-warning mb-2"></i>
+                                <h6 class="card-subtitle mb-2 text-muted">Зажигание</h6>
+                                <h5 class="card-title">Свеча зажигания NGK BKR6E</h5>
+                                <p class="card-text"><strong>280 ₽</strong></p>
+                                <span class="badge badge-success">В наличии</span>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <button class="btn btn-primary btn-block add-to-cart-btn" data-product-id="3">
+                                    <i class="fas fa-shopping-cart"></i> В корзину
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 4 -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-cogs fa-2x text-info mb-2"></i>
+                                <h6 class="card-subtitle mb-2 text-muted">Подвеска</h6>
+                                <h5 class="card-title">Амортизатор Sachs 313 267</h5>
+                                <p class="card-text"><strong>4 500 ₽</strong></p>
+                                <span class="badge badge-warning">Под заказ</span>
+                            </div>
+                            <div class="card-footer bg-white">
+                                <button class="btn btn-primary btn-block add-to-cart-btn" data-product-id="4">
+                                    <i class="fas fa-shopping-cart"></i> В корзину
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="catalog.html" class="btn btn-outline-primary">Все товары <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Категории запчастей -->
+        <section class="categories py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">Категории запчастей</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <i class="fas fa-car mr-2"></i> Двигатель и система охлаждения
+                                <span class="badge badge-primary badge-pill">5240</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <i class="fas fa-cog mr-2"></i> Трансмиссия и привод
+                                <span class="badge badge-primary badge-pill">3180</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <i class="fas fa-tools mr-2"></i> Подвеска и рулевое управление
+                                <span class="badge badge-primary badge-pill">4560</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <i class="fas fa-compact-disc mr-2"></i> Тормозная система
+                                <span class="badge badge-primary badge-pill">2890</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <i class="fas fa-bolt mr-2"></i> Электрооборудование
+                                <span class="badge badge-primary badge-pill">3740</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <i class="fas fa-car-side mr-2"></i> Кузов и салон
+                                <span class="badge badge-primary badge-pill">6120</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Промо-блок -->
+        <section class="promo bg-primary text-white py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h3><i class="fas fa-percent mr-2"></i>Скидка 15% на первый заказ!</h3>
+                        <p>Зарегистрируйтесь на сайте и получите промокод на скидку 15% для первой покупки. Акция действует на все товары в наличии.</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <a href="order.html" class="btn btn-light btn-lg mr-2">Оформить заказ</a>
+                        <a href="#" class="btn btn-outline-light btn-lg">Узнать больше</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ПОДВАЛ САЙТА ==================== -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>AutoParts</h5>
+                    <p>Интернет-магазин оригинальных автозапчастей с доставкой по всей России.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Контакты</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-phone mr-2"></i> +7 (800) 555-35-35</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@autoparts.ru</li>
+                        <li><i class="fas fa-clock mr-2"></i> Пн-Пт: 9:00 - 20:00</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Мы в соцсетях</h5>
+                    <p>
+                        <a href="#" class="text-white mr-3"><i class="fab fa-vk"></i> VK</a>
+                        <a href="#" class="text-white mr-3"><i class="fab fa-telegram"></i> Telegram</a>
+                        <a href="#" class="text-white"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    </p>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2026 AutoParts. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS (необходим для работы некоторых компонентов) -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Собственные скрипты -->
+    <script src="js/main.js"></script>
+    
+</body>
+</html>

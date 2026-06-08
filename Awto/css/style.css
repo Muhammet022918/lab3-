@@ -1,0 +1,146 @@
+/* ==================== ОСНОВНЫЕ СТИЛИ ==================== */
+
+/* Сброс отступов и базовые настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* ==================== ШАПКА ==================== */
+
+/* Стили для навигации */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    padding: 0.5rem 1rem;
+    transition: color 0.3s;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: #ffc107 !important;
+}
+
+/* ==================== HERO-СЕКЦИЯ ==================== */
+
+/* Главный баннер */
+.hero-section {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-section h1 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* ==================== ПРЕИМУЩЕСТВА ==================== */
+
+/* Блок преимуществ */
+.feature-item h3 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.feature-item h5 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* ==================== КАРТОЧКИ ТОВАРОВ ==================== */
+
+/* Стили для карточек */
+.card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* ==================== КАТЕГОРИИ ==================== */
+
+/* Стили для списка категорий */
+.list-group-item {
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* ==================== ПРОМО-БЛОК ==================== */
+
+/* Промо-секция */
+.promo {
+    border-radius: 10px;
+}
+
+/* ==================== ПОДВАЛ ==================== */
+
+/* Стили для футера */
+footer a {
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #ffc107 !important;
+}
+
+/* ==================== АДАПТИВНОСТЬ ==================== */
+
+/* Мобильная версия */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-section {
+        min-height: 300px;
+        padding: 2rem 0;
+    }
+    
+    .feature-item h3 {
+        font-size: 2rem;
+    }
+}
+
+/* ==================== ДОПОЛНИТЕЛЬНЫЕ ЭФФЕКТЫ ==================== */
+
+/* Плавная прокрутка */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Анимация кнопок */
+.btn {
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}

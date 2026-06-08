@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа - AutoParts</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+    
+    <!-- Подключение Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Подключение своих стилей -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==================== ШАПКА САЙТА ==================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <!-- Логотип -->
+                <a class="navbar-brand" href="index.html">
+                    <img src="img/favicon.ico" width="30" height="30" alt="Logo" class="d-inline-block align-top">
+                    AutoParts
+                </a>
+                
+                <!-- Кнопка для мобильного меню -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <!-- Меню навигации -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Главная</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="catalog.html">Каталог товаров</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="product.html">Пример товара</a>
+                        </li>
+                        <li class="nav-item active">
+                            <a class="nav-link" href="order.html">Оформить заказ</a>
+                        </li>
+                        <!-- Корзина -->
+                        <li class="nav-item ml-3">
+                            <a class="nav-link position-relative" href="cart.html">
+                                <i class="fas fa-shopping-cart fa-lg"></i>
+                                <span class="cart-counter badge badge-danger position-absolute" 
+                                      style="top: 0; right: 0; display: none;">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+    <main class="container py-5">
+        <!-- Хлебные крошки -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bg-transparent p-0">
+                <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Оформление заказа</li>
+            </ol>
+        </nav>
+
+        <h1 class="mb-4"><i class="fas fa-file-invoice"></i> Оформление заказа</h1>
+        
+        <!-- Уведомление -->
+        <div class="alert alert-info" role="alert">
+            <i class="fas fa-info-circle mr-2"></i>
+            Заполните все обязательные поля, отмеченные звездочкой (*).
+        </div>
+
+        <div class="row">
+            <!-- Левая колонка: Товары из корзины -->
+            <div class="col-md-5 mb-4">
+                <h3 class="mb-3"><i class="fas fa-shopping-basket"></i> Ваш заказ</h3>
+                
+                <!-- Список товаров из корзины (отрисовывается через JavaScript) -->
+                <div class="order-items mb-3">
+                    <!-- JavaScript отрисует товары с фото -->
+                </div>
+                
+                <!-- Итого -->
+                <div class="order-total p-3 bg-light rounded" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Сумма заказа:</span>
+                        <strong class="order-total-amount text-primary">0 ₽</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Доставка:</span>
+                        <span class="text-success">Бесплатно</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Итого:</h5>
+                        <h4 class="mb-0 text-primary font-weight-bold order-total-amount">0 ₽</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка: Форма заказа -->
+            <div class="col-md-7">
+                <h3 class="mb-3"><i class="fas fa-user-edit"></i> Данные покупателя</h3>
+
+                <!-- Форма заказа -->
+                <form class="order-form">
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="inputName"><i class="fas fa-user mr-1"></i> ФИО *</label>
+                            <input type="text" class="form-control" id="inputName" placeholder="Иванов Иван Иванович" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="inputPhone"><i class="fas fa-phone mr-1"></i> Телефон *</label>
+                            <input type="tel" class="form-control" id="inputPhone" placeholder="+7 (999) 000-00-00" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inputEmail"><i class="fas fa-envelope mr-1"></i> Email *</label>
+                        <input type="email" class="form-control" id="inputEmail" placeholder="example@mail.ru" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="inputCar"><i class="fas fa-car mr-1"></i> Марка автомобиля *</label>
+                            <input type="text" class="form-control" id="inputCar" placeholder="Например: Toyota Camry" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="inputYear"><i class="fas fa-calendar mr-1"></i> Год выпуска</label>
+                            <input type="number" class="form-control" id="inputYear" placeholder="2020" min="1990" max="2026">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inputAddress"><i class="fas fa-map-marker-alt mr-1"></i> Адрес доставки *</label>
+                        <textarea class="form-control" id="inputAddress" rows="3" placeholder="Город, улица, дом, квартира" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inputComment"><i class="fas fa-comment mr-1"></i> Комментарий к заказу</label>
+                        <textarea class="form-control" id="inputComment" rows="2" placeholder="Удобное время доставки, код домофона и т.д."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-truck mr-1"></i> Способ получения:</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="delivery" id="deliveryCourier" checked>
+                            <label class="form-check-label" for="deliveryCourier">
+                                <i class="fas fa-motorcycle mr-1"></i> Курьерская доставка
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="delivery" id="deliveryPickup">
+                            <label class="form-check-label" for="deliveryPickup">
+                                <i class="fas fa-store mr-1"></i> Самовывоз из пункта выдачи
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group form-check">
+                        <input type="checkbox" class="form-check-input" id="checkAgree" required>
+                        <label class="form-check-label" for="checkAgree">
+                            Я согласен на обработку персональных данных *
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg btn-block">
+                        <i class="fas fa-check-circle mr-2"></i> Подтвердить заказ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== ПОДВАЛ САЙТА ==================== -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>AutoParts</h5>
+                    <p>Интернет-магазин оригинальных автозапчастей с доставкой по всей России.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Контакты</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-phone mr-2"></i> +7 (800) 555-35-35</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@autoparts.ru</li>
+                        <li><i class="fas fa-clock mr-2"></i> Пн-Пт: 9:00 - 20:00</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Мы в соцсетях</h5>
+                    <p>
+                        <a href="#" class="text-white mr-3"><i class="fab fa-vk"></i> VK</a>
+                        <a href="#" class="text-white mr-3"><i class="fab fa-telegram"></i> Telegram</a>
+                        <a href="#" class="text-white"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    </p>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2026 AutoParts. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Собственные скрипты -->
+    <script src="js/main.js"></script>
+</body>
+</html>

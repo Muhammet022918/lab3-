@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров - AutoParts</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+    
+    <!-- Подключение Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Подключение своих стилей -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==================== ШАПКА САЙТА ==================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <!-- Логотип -->
+                <a class="navbar-brand" href="index.html">
+                    <img src="img/favicon.ico" width="30" height="30" alt="Logo" class="d-inline-block align-top">
+                    AutoParts
+                </a>
+                
+                <!-- Кнопка для мобильного меню -->
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <!-- Меню навигации -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Главная</a>
+                        </li>
+                        <li class="nav-item active">
+                            <a class="nav-link" href="catalog.html">Каталог товаров</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="product.html">Пример товара</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="order.html">Оформить заказ</a>
+                        </li>
+                        <!-- Корзина -->
+                        <li class="nav-item ml-3">
+                            <a class="nav-link position-relative" href="cart.html">
+                                <i class="fas fa-shopping-cart fa-lg"></i>
+                                <span class="cart-counter badge badge-danger position-absolute" 
+                                      style="top: 0; right: 0; display: none;">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+    <main class="container py-5">
+        <!-- Хлебные крошки -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bg-transparent p-0">
+                <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Каталог товаров</li>
+            </ol>
+        </nav>
+
+        <h1 class="mb-4"><i class="fas fa-list"></i> Каталог автозапчастей</h1>
+
+        <!-- Панель поиска и фильтрации -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    </div>
+                    <input type="text" class="form-control search-input" 
+                           placeholder="Поиск по названию или артикулу...">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select class="form-control">
+                    <option>Все категории</option>
+                    <option>Двигатель</option>
+                    <option>Тормозная система</option>
+                    <option>Подвеска</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-control">
+                    <option>Сначала дешевые</option>
+                    <option>Сначала дорогие</option>
+                    <option>По популярности</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Результаты поиска -->
+        <div class="search-results"></div>
+
+        <!-- Таблица со списком данных -->
+        <div class="table-responsive product-table">
+            <table class="table table-hover align-middle">
+                <thead class="thead-dark">
+                    <tr>
+                        <th scope="col">Фото</th>
+                        <th scope="col">Наименование</th>
+                        <th scope="col">Артикул</th>
+                        <th scope="col">Категория</th>
+                        <th scope="col">Цена</th>
+                        <th scope="col">Наличие</th>
+                        <th scope="col">Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Товар 1: Масляный фильтр -->
+                    <tr>
+                        <td>
+                            <img src="img/oil-filter.jpg" 
+                                 alt="Фильтр" class="img-fluid rounded" 
+                                 style="width: 80px; height: 80px; object-fit: cover;">
+                        </td>
+                        <td>Масляный фильтр Mann W 712/75</td>
+                        <td>W712/75</td>
+                        <td>Двигатель</td>
+                        <td><strong>450 ₽</strong></td>
+                        <td><span class="badge badge-success">В наличии</span></td>
+                        <td>
+                            <a href="product.html?id=1" class="btn btn-sm btn-outline-primary mr-1">
+                                <i class="fas fa-info-circle"></i>
+                            </a>
+                            <button class="btn btn-sm btn-success add-to-cart-btn" data-product-id="1">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    
+                    <!-- Товар 2: Тормозные колодки -->
+                    <tr>
+                        <td>
+                            <img src="img/brake-pads.jpg" 
+                                 alt="Колодки" class="img-fluid rounded" 
+                                 style="width: 80px; height: 80px; object-fit: cover;">
+                        </td>
+                        <td>Тормозные колодки Brembo P 85 045</td>
+                        <td>P85045</td>
+                        <td>Тормоза</td>
+                        <td><strong>3 200 ₽</strong></td>
+                        <td><span class="badge badge-success">В наличии</span></td>
+                        <td>
+                            <a href="product.html?id=2" class="btn btn-sm btn-outline-primary mr-1">
+                                <i class="fas fa-info-circle"></i>
+                            </a>
+                            <button class="btn btn-sm btn-success add-to-cart-btn" data-product-id="2">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    
+                    <!-- Товар 3: Свеча зажигания -->
+                    <tr>
+                        <td>
+                            <img src="img/spark-plug.jpg" 
+                                 alt="Свеча" class="img-fluid rounded" 
+                                 style="width: 80px; height: 80px; object-fit: contain; background: #f8f9fa; padding: 5px;">
+                        </td>
+                        <td>Свеча зажигания NGK BKR6E</td>
+                        <td>BKR6E</td>
+                        <td>Зажигание</td>
+                        <td><strong>280 ₽</strong></td>
+                        <td><span class="badge badge-success">В наличии</span></td>
+                        <td>
+                            <a href="product.html?id=3" class="btn btn-sm btn-outline-primary mr-1">
+                                <i class="fas fa-info-circle"></i>
+                            </a>
+                            <button class="btn btn-sm btn-success add-to-cart-btn" data-product-id="3">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    
+                    <!-- Товар 4: Амортизатор -->
+                    <tr>
+                        <td>
+                            <img src="img/shock-absorber.jpg" 
+                                 alt="Амортизатор" class="img-fluid rounded" 
+                                 style="width: 80px; height: 80px; object-fit: contain; background: #f8f9fa; padding: 5px;">
+                        </td>
+                        <td>Амортизатор Sachs 313 267</td>
+                        <td>313267</td>
+                        <td>Подвеска</td>
+                        <td><strong>4 500 ₽</strong></td>
+                        <td><span class="badge badge-warning">Под заказ</span></td>
+                        <td>
+                            <a href="product.html?id=4" class="btn btn-sm btn-outline-primary mr-1">
+                                <i class="fas fa-info-circle"></i>
+                            </a>
+                            <button class="btn btn-sm btn-success add-to-cart-btn" data-product-id="4">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    
+                    <!-- Товар 5: Воздушный фильтр -->
+                    <tr>
+                        <td>
+                            <img src="img/air-filter.jpg" 
+                                 alt="Фильтр" class="img-fluid rounded" 
+                                 style="width: 80px; height: 80px; object-fit: cover;">
+                        </td>
+                        <td>Воздушный фильтр Bosch F026400001</td>
+                        <td>F026400001</td>
+                        <td>Двигатель</td>
+                        <td><strong>650 ₽</strong></td>
+                        <td><span class="badge badge-success">В наличии</span></td>
+                        <td>
+                            <a href="product.html?id=5" class="btn btn-sm btn-outline-primary mr-1">
+                                <i class="fas fa-info-circle"></i>
+                            </a>
+                            <button class="btn btn-sm btn-success add-to-cart-btn" data-product-id="5">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    
+                    <!-- Товар 6: Ремень ГРМ -->
+                    <tr>
+                        <td>
+                            <img src="img/timing-belt.jpg" 
+                                 alt="Ремень" class="img-fluid rounded" 
+                                 style="width: 80px; height: 80px; object-fit: contain; background: #f8f9fa; padding: 5px;">
+                        </td>
+                        <td>Ремень ГРМ Gates 5419XS</td>
+                        <td>5419XS</td>
+                        <td>Двигатель</td>
+                        <td><strong>2 800 ₽</strong></td>
+                        <td><span class="badge badge-success">В наличии</span></td>
+                        <td>
+                            <a href="product.html?id=6" class="btn btn-sm btn-outline-primary mr-1">
+                                <i class="fas fa-info-circle"></i>
+                            </a>
+                            <button class="btn btn-sm btn-success add-to-cart-btn" data-product-id="6">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Пагинация -->
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+                </li>
+            </ul>
+        </nav>
+    </main>
+
+    <!-- ==================== ПОДВАЛ САЙТА ==================== -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 AutoParts. Все права защищены. Тел: +7 (800) 555-35-35</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Собственные скрипты -->
+    <script src="js/main.js"></script>
+</body>
+</html>
